@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background>
+        <shape android:shape="rectangle">
+            <gradient android:type="linear" android:angle="270"
+                android:startColor="#FF3A3A3C" android:endColor="#FF1C1C1E"/>
+        </shape>
+    </background>
+    <foreground>
+        <inset android:inset="28%">
+            <vector android:width="24dp" android:height="24dp" android:viewportWidth="960" android:viewportHeight="960">
+                <path android:fillColor="#FFFF453A" android:pathData="M142,398A38,38 0,0 1,218,398L218,562A38,38 0,0 1,142,562ZM262,258A38,38 0,0 1,338,258L338,702A38,38 0,0 1,262,702ZM382,138A38,38 0,0 1,458,138L458,822A38,38 0,0 1,382,822ZM502,298A38,38 0,0 1,578,298L578,662A38,38 0,0 1,502,662ZM622,198A38,38 0,0 1,698,198L698,762A38,38 0,0 1,622,762ZM742,368A38,38 0,0 1,818,368L818,592A38,38 0,0 1,742,592Z"/>
+            </vector>
+        </inset>
+    </foreground>
+</adaptive-icon>

@@ -1,0 +1,61 @@
+plugins { id 'com.android.application' version '8.7.3' }
+
+// Signing: the owner's key when ../keys is present; anyone else gets Android's debug key.
+def ksFile = new File(rootDir, '../keys/.kspass')
+def ksPass = ksFile.exists() ? ksFile.text.trim() : null
+// Google Play build: gradle -Pplay bundleRelease (needs ../keys/play-upload.jks). The owner's
+// phone build keeps the com.local id so the phone keeps one copy of the app.
+def forPlay = project.hasProperty('play')
+def playFile = new File(rootDir, '../keys/.play-upload.pass')
+def playPass = playFile.exists() ? playFile.text.trim() : null
+def onPhone = ksPass && !forPlay
+
+android {
+    namespace 'com.local.recorder'
+    compileSdk 36
+    ndkVersion '27.2.12479018'
+    defaultConfig {
+        applicationId onPhone ? 'com.local.recorder' : 'com.mohdbasit.recorder'
+        minSdk 30
+        targetSdk 36
+        versionCode 1
+        versionName '1.0'
+        ndk { abiFilters 'arm64-v8a' }   // this phone
+        externalNativeBuild {
+            cmake { arguments '-DANDROID_STL=c++_static', '-DCMAKE_BUILD_TYPE=Release' }
+        }
+    }
+    externalNativeBuild {
+        cmake { path 'cpp/CMakeLists.txt'; version '3.22.1' }
+    }
+    signingConfigs {
+        upload {
+            storeFile file(playPass ? '../keys/play-upload.jks' : 'missing.jks')
+            storePassword playPass
+            keyAlias 'upload'
+            keyPassword playPass
+        }
+        local {
+            storeFile file(ksPass ? '../keys/local-system.jks' : 'missing.jks')
+            storePassword ksPass
+            keyAlias 'local'
+            keyPassword ksPass
+        }
+    }
+    buildTypes {
+        release { signingConfig forPlay ? signingConfigs.upload : (ksPass ? signingConfigs.local : signingConfigs.debug); minifyEnabled false }
+        debug { if (ksPass) signingConfig signingConfigs.local }
+    }
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+            java.srcDirs = ['src']
+            res.srcDirs = ['res']
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    lint { checkReleaseBuilds false; abortOnError false }
+}
