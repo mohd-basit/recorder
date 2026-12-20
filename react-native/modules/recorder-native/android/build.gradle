@@ -1,0 +1,26 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.local.recorder'
+version = '2.0.0'
+
+android {
+  namespace "expo.modules.recordernative"
+  // The NDK React Native already uses, so nothing else is downloaded.
+  ndkVersion rootProject.ext.has('ndkVersion') ? rootProject.ext.ndkVersion : '27.1.12297006'
+  defaultConfig {
+    versionCode 1
+    versionName '2.0.0'
+    ndk { abiFilters 'arm64-v8a' }
+    // whisper.cpp calls back into Java by method name; keep those names in shrunk release builds.
+    consumerProguardFiles 'consumer-rules.pro'
+    externalNativeBuild {
+      cmake { arguments '-DANDROID_STL=c++_static', '-DCMAKE_BUILD_TYPE=Release' }
+    }
+  }
+  externalNativeBuild {
+    cmake { path 'src/main/cpp/CMakeLists.txt'; version '3.22.1' }
+  }
+}
