@@ -34,7 +34,9 @@
       "intentFilters": [
         {
           "action": "android.provider.MediaStore.RECORD_SOUND",
-          "category": ["DEFAULT"]
+          "category": [
+            "DEFAULT"
+          ]
         }
       ]
     },
@@ -44,7 +46,14 @@
     "plugins": [
       "expo-font",
       "expo-localization",
-      "./plugins/with-arm64"
+      "./plugins/with-arm64",
+      [
+        "./plugins/with-play",
+        {
+          "id": "com.mohdbasit.recorder",
+          "minSdk": 30
+        }
+      ]
     ]
   }
 }
